@@ -6,9 +6,9 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
 
 ## Table of Contents
 
-1) **Getting Started**
-   - Set-Up
-   - Core Server Settings
+1) [**Getting Started**](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started)
+   - [Set-Up](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#set-up)
+   - [Core Server Settings](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#core-server-settings)
    - Server Callbacks
    - Micro Commands
 2) **Rooms**
