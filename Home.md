@@ -1,0 +1,36 @@
+## Gopher Game Server Wiki
+
+**-UNDER CONSTRUCTION-**
+
+Welcome! Here you will find a whole bunch of useful information on everything from how to get started, to explanations on how to use advanced server and client API features. You don't have to be a Go wizard to use Gopher Game Server or any of it's features, so don't be afraid to go straight to a section you want to know about first!
+
+## Table of Contents
+
+1) **Getting Started**
+   - Set-Up
+   - Core Server Settings
+   - Server Callbacks
+   - Micro Commands
+2) **Rooms**
+   - Room Types
+   - Creating Rooms
+   - Room Variables
+   - Room Callbacks
+   - Chat & Voice Messaging
+3) **Users**
+   - Login & Logout
+   - Joining & Leaving Rooms
+   - User Variables
+   - Initiating and Revoking Room Invites
+   - Messaging
+4) **Custom Client Actions**
+   - Creating a Custom Client Action
+   - Responding to a Custom Client Action
+6) **Saving & Restoring**
+   - Set-Up
+5) **MySQL Features**
+   - Set-Up
+   - Securely Authenticating Clients
+   - Customize Authentication Features
+   - Custom Account Info
+   - Friending
