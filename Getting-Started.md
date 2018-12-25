@@ -65,3 +65,5 @@ There are too many `ServerSettings` to go through in this section, but here are 
   - `IP`: The IP address of your server.
   - `Port`: The port number you want to run the server on.
   - `OriginOnly`: When set to true, incoming client connections will be tested to see whether the connection is coming from the `HostName` or `HostAlias`. If the client connection is not coming from the `HostName` or `HostAlias`, the connection will be refused. This is mostly used for web apps.
+
+More `ServerSettings` will be explained in other sections when they are necessary for certain features. In the mean time, you can take a look at the [documentation](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) on `ServerSettings`.
