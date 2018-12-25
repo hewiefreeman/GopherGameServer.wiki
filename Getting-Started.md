@@ -67,3 +67,92 @@ There are too many `ServerSettings` to go through in this section, but here are 
   - `OriginOnly`: When set to true, incoming client connections will be tested to see whether the connection is coming from the `HostName` or `HostAlias`. If the client connection is not coming from the `HostName` or `HostAlias`, the connection will be refused. This is mostly used for web apps.
 
 More `ServerSettings` will be explained in other sections when they are necessary for certain features. In the mean time, you can take a look at the [documentation](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) on `ServerSettings`.
+
+## Server Callbacks
+The server callbacks will run a function you make in your code when a specific action happens on the server. You can set a server callback with the setter functions in the `gopher` package. Lets take a look at a few of the most basic server callbacks:
+
+    package main
+    
+    import (
+        "github.com/hewiefreeman/GopherGameServer"
+    )
+    
+    func main() {
+        gopher.SetStartCallback(serverStarted)
+        gopher.SetPauseCallback(serverPaused)
+        gopher.SetResumeCallback(serverResumed)
+        gopher.SetShutDownCallback(serverShutDown)
+        gopher.Start(nil)
+    }
+    
+    func serverStarted() {
+        // Runs AFTER the server has successfully started
+    }
+    
+    func serverPaused() {
+        // Runs AFTER the server has successfully paused
+    }
+    
+    func serverResumed() {
+        // Runs AFTER the server has successfully resumed
+    }
+    
+    func serverShutDown() {
+        // Runs AFTER the server has successfully shut down
+    }
+
+These callbacks are easiest to work with since they don't need to accept any parameters, nor return anything. They're also pretty self-explanatory: your function is called directly after the specific server action happens. Now let's take a look at a callback that requires your function to take in some parameters and return a boolean:
+
+    package main
+    
+    import (
+        "github.com/hewiefreeman/GopherGameServer"
+        "fmt"
+    )
+    
+    func main() {
+        setErr := gopher.SetClientConnectCallback(clientConnected)
+        if setErr != nil {
+            fmt.Println(setErr)
+        }
+        gopher.Start(nil)
+    }
+    
+    func clientConnected(*http.ResponseWriter, *http.Request) bool {
+        // Runs BEFORE a client finishes handshaking server, but after
+        // the initial HTTP connection.
+        //
+        // Returns a boolean, which when false will prevent the client
+        // from finishing connecting, and send back an http.StatusForbidden
+        // message.
+        return true
+    }
+
+The client connect callback is also pretty self-explanatory, and I've provided a decent explanation on when it is called, and what the boolean is for in the above comment. This could be used to, for instance, get some user agent information from the client's HTTP connection and determine whether they can connect with some sort of white/black list.
+
+I've also demonstrated how to handle errors that could occur when using any of the server callback setters. If the function reference passed in does not match the callback's parameters and return values, the setter will return an error and cancel the assignment.
+
+There are still a few more server callbacks that we will not go over here, but you can take a look at the documentation for explanations on each server callback:
+
+  - [SetStartCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetStartCallback)
+  - [SetPauseCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetPauseCallback)
+  - [SetResumeCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetResumeCallback)
+  - [SetShutDownCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetShutDownCallback)
+  - [SetClientConnectCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetClientConnectCallback)
+  - [SetLoginCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetLoginCallback)
+  - [SetLogoutCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetLogoutCallback)
+  - [SetSignupCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetSignupCallback)
+  - [SetDeleteAccountCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetDeleteAccountCallback)
+  - [SetAccountInfoChangeCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetAccountInfoChangeCallback)
+  - [SetPasswordChangeCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetPasswordChangeCallback)
+
+## Macro Commands
+Gopher Game Server accepts basic commands in the console, commonly referred to as "macro" commands. You can do all the basic things like pause, resume, and shut down the server, as well as other useful commands. After successfully booting the server, you will see an input in your console labeled `[Gopher] Command:`. This is where you can enter any of the macro commands. For this section I think it's easiest to list them all and explain how to use them:
+
+  - `pause`: Pauses the server
+  - `resume`: Resumes the server after being paused
+  - `shutdown`: Shuts the server down and saves state if enabled
+  - `newroom name roomType isPrivate maxUsers`: Makes a new room owned by the server with the name `name`(string), the room type `roomType`(string), `isPrivate`(bool) which makes the room private or not, and `maxUsers`(int) which determines the maximum User capacity of the room. (Ex: `newroom game53942 2v2room false 4`)
+  - `kick userName`: Logs off all connections under the User name `userName`(string). (Ex: `kick larry_josher`)
+
+The command list will most likely grow in the future, and will be posted here. Feel free to open up an Issue to request a new macro command!
