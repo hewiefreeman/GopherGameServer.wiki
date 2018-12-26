@@ -47,7 +47,7 @@ This creates a new `RoomType` named "gameRoom" before starting the server. The s
 Now, when a `User` enters a `Room` of type "gameRoom", all other `User`s in the room will be sent a message notifying them of the entrance. Same goes for when a `User` leaves a `Room` of that type.
 
 ## Room Callbacks
-`RoomType`s can have callbacks set for when you want to run your own code when a specific action is taken upon it. `RoomType`s have 4 callbacks: create, delete, user enter, and user leave. They can be set with the methods [`SetCreateCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetCreateCallback), [`SetDeleteCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetDeleteCallback), [`SetUserEnterCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetUserEnterCallback), and [`SetUserLeaveCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetUserLeaveCallback):
+`RoomType`s can have callbacks set for when you want to run your own code when a specific action is taken upon it. `RoomType`s have 4 callbacks: create, delete, `User` enter, and `User` leave. They can be set with the methods [`SetCreateCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetCreateCallback), [`SetDeleteCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetDeleteCallback), [`SetUserEnterCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetUserEnterCallback), and [`SetUserLeaveCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.SetUserLeaveCallback):
 
     package main
     
@@ -129,3 +129,30 @@ The methods to create and delete `Room`s are [`rooms.New()`](https://godoc.org/g
 In the `main` thread I've created a `RoomType` and a `Room` of that type, caught any error that might have happened creating the `Room`, ran a goroutine, and started the server. The spawned goroutine waits 15 seconds, then deletes the new `Room` created from the `main` thread.
 
 ## Room Variables
+Room variables provide you with a means of storing and receiving data attached to a room. You can set a `Room` variable with `*Room.SetVariable()`, or multiple at once with `*Room.SetVariables()`. Likewise, you can get a `Room` variable with `*Room.GetVariable()`, or multiple with `*Room.GetVariables()`. Here's an example using all four methods:
+
+    // Make a Room
+    room, roomErr := rooms.New("test", "game", false, 0, "")
+    if roomErr != nil {
+        fmt.Println(roomErr)
+        return
+    }
+    
+    // Set some variables
+    room.SetVariable("team1Points", 0)
+    
+    // Make a map[string]interface{} to set multiple variables
+    varMap := make(map[string]interface{})
+    varMap["team2Points"] = 0;
+    varMap["team1Players"] = []string{};
+    varMap["team2Players"] = []string{};
+    room.SetVariables(varMap)
+    
+    // Get a single variable
+    t1Points, _ := room.GetVariable("team1Points") // Expected: 0
+    something, _ := room.GetVariable("something") // Expected: nil
+    
+    // Get multiple variables
+    t2, _ := room.GetVariables([]string{"team2Points", "team2Players"}) // Expected: map["team2Points": 0, "team2Players": []]
+
+## Chat & Voice Messaging
