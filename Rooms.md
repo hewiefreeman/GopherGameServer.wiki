@@ -156,3 +156,32 @@ Room variables provide you with a means of storing and receiving data attached t
     t2, _ := room.GetVariables([]string{"team2Points", "team2Players"}) // Expected: map["team2Points": 0, "team2Players": []]
 
 ## Messaging
+
+### Chat Messaging
+Chat messaging is taken care of by the client API. All `Room`s have chat built-in and does not require any additional configuration on the server side. Though, if you wish to send a fake chat message to a `Room` you can use the [`*Room.ChatMessage()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room.ChatMessage) method described in the documentation. Notice the method takes in an `interface{}`. This allows chat messages to use any data type compatible with JSON, so you can send almost any sort of information along with your chat messages.
+
+### Voice Chat
+Much like chat messaging, voice chat is (for the most part) taken care of by the client API. The only difference is you need to enable voice chat for your `RoomType`s. You can enable voice chat for a `RoomType` with the [`*RoomType.EnableVoiceChat`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType.EnableVoiceChat) method:
+
+    // Make a RoomType
+    gameRoomType := rooms.NewRoomType("gameRoom", true)
+    
+    // Enable voice chat for "gameRoom" RoomType
+    gameRoomType.EnableVoiceChat()
+
+### Server Messages
+A server message is essentially a chat message generated and sent from the server itself for any notices, warnings, etc. You can send a server message to a room with the [`*Room.ServerMessage()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room.ServerMessage) method:
+
+    message := "Team 1 wins!"
+    messageType := rooms.ServerMessageGame
+    room.ServerMessage(message, messageType, nil)
+
+`ServerMessage()` takes in a message, message type, and a list of recipients. The message can be any data type compatible with JSON (like chat messages), and the message type is an integer that you can either make custom definitions for, or use one of `ServerMessageGame`, `ServerMessageNotice`, or `ServerMessageImportant`. The recipients is a slice of string that lists the `User` name of the `User`s you want to send the message to. A `nil` recipient list will send the message to all users in the `Room`.
+
+### Data Messages
+A data message is also a message generated and sent directly from the server. Unlike a server message, a data message's primary usage is to send some sort of data to `User`s in the `Room` as efficiently as possible. A data message is more efficient for sending real-time data to `User`s because it doesn't come with an author (like chat messages), or a message type (like server messages). Only the data itself is sent. You can send a data message with the [`*Room.DataMessage()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room.DataMessage) method:
+
+    data := make(map[string]interface{})
+    data[x] = 12
+    data[y] = 56
+    room.DataMessage(data, nil)
