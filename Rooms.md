@@ -185,3 +185,5 @@ A data message is also a message generated and sent directly from the server. Un
     data[x] = 12
     data[y] = 56
     room.DataMessage(data, nil)
+
+The second parameter in `DataMessage()` is a recipients list just like server messages. You can either pass a slice of string with a list of `User` names, or `nil` to send the data message to all `Users` in the `Room`.
