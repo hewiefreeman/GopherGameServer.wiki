@@ -13,6 +13,7 @@ A [`RoomType`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#
     func main() {
         // Make a RoomType
         rt := rooms.NewRoomType("gameRoom", true)
+        
         // Start the server
         gopher.Start(nil)
     }
@@ -32,6 +33,7 @@ This creates a new `RoomType` named "gameRoom" before starting the server. The s
     func main() {
         // Make a RoomType
         rt := rooms.NewRoomType("gameRoom", true)
+        
         // Enable broadcasts
         rt.EnableBroadcastUserEnter()
         rt.EnableBroadcastUserLeave()
@@ -57,11 +59,13 @@ Now, when a `User` enters a `Room` of type "gameRoom", all other `User`s in the 
     func main() {
         // Make a RoomType
         rt := rooms.NewRoomType("gameRoom", true)
+        
         // Set callbacks
         rt.SetCreateCallback(onCreateGameRoom)
         rt.SetDeleteCallback(onDeleteGameRoom)
         rt.SetUserEnterCallback(onEnterGameRoom)
         rt.SetUserLeaveCallback(onLeaveGameRoom)
+        
         // Start the server
         gopher.Start(nil)
     }
@@ -99,14 +103,17 @@ The methods to create and delete `Room`s are [`rooms.New()`](https://godoc.org/g
     func main() {
         // Make a RoomType
         rooms.NewRoomType("gameRoom", true)
+        
         // Make a new Room named "game#958427" of type "gameRoom"
         room, roomErr := rooms.New("game#958427", "gameRoom", false, 20, "")
         if roomErr != nil {
             fmt.Println(roomErr)
             return
         }
+        
         // Run a goroutine that deletes the room after 15 seconds
         go deleteRoom(room)
+        
         // Start the server
         gopher.Start(nil)
     }
@@ -114,6 +121,7 @@ The methods to create and delete `Room`s are [`rooms.New()`](https://godoc.org/g
     func deleteRoom(room *rooms.Room) {
         // Sleep goroutine for 15 seconds
         time.Sleep(time.Second * 15)
+        
         // Delete the previously created Room
         room.Delete()
     }
