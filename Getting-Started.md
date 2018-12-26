@@ -153,6 +153,7 @@ Gopher Game Server accepts basic commands in the console, commonly referred to a
   - `resume`: Resumes the server after being paused
   - `shutdown`: Shuts the server down and saves state if enabled
   - `newroom name roomType isPrivate maxUsers`: Makes a new room owned by the server with the name `name`(string), the room type `roomType`(string), `isPrivate`(bool) which makes the room private or not, and `maxUsers`(int) which determines the maximum User capacity of the room. (Ex: `newroom game53942 2v2room false 4`)
+  - `deleteroom name`: Deletes a room by the given `name`(string)
   - `kick userName`: Logs off all connections under the User name `userName`(string). (Ex: `kick larry_josher`)
 
 The command list will most likely grow in the future, and will be posted here. Feel free to open up an Issue to request a new macro command!
