@@ -1,4 +1,4 @@
-You can think of a [`Room`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room) as a place on the server where a [`User`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User) can enter to interact with other `User`s. `Room`s can be created by the server, or by a client if your custom server rules allow it. Before a `Room` can be made, the server needs to know what type of `Room`s can be made, and only those types of `Room` will be accepted for creation.
+You can think of a [`rooms.Room`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room) as a place on the server where a [`users.User`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User) can enter to interact with other `User`s. `Room`s can be created by the server, or by a client if your custom server rules allow it. Before a `Room` can be made, the server needs to know what type of `Room`s can be made, and only those types of `Room` will be accepted for creation.
 
 ## Room Types
 A [`RoomType`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType) defines a type of room that can be made on the server. `RoomType`s can only be created before starting the server. Here's an example of how to use the [`NewRoomType()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#NewRoomType) method to make a `RoomType`:
@@ -58,17 +58,19 @@ Now, when a `User` enters a `Room` of type "gameRoom", all other `User`s in the 
     }
     
     func onCreateGameRoom(room *rooms.Room) {
-        // Code to run when a Room of type "gameRoom" is created
+        // Code to run after a Room of type "gameRoom" is created
     }
     
     func onDeleteGameRoom(room *rooms.Room) {
-        // Code to run when a Room of type "gameRoom" is deleted
+        // Code to run after a Room of type "gameRoom" is deleted
     }
     
     func onEnterGameRoom(room *rooms.Room, userName string) {
-        // Code to run when a User enters a Room of type "gameRoom"
+        // Code to run after a User enters a Room of type "gameRoom"
     }
     
     func onLeaveGameRoom(room *rooms.Room, userName string) {
-        // Code to run when a User leaves a Room of type "gameRoom"
+        // Code to run after a User leaves a Room of type "gameRoom"
     }
+
+The create and delete callback functions need to accept a pointer to a `Room`, which you can use to manipulate the newly created room, or whatever else you may want to do with it. The enter and leave callbacks accept a `Room` pointer as well as a `string` which is the `User` name of the entering/leaving `User`. You can use the [`users.Get()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#Get) method to get a `User` object by name.
