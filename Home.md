@@ -17,7 +17,7 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - [Room Callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-callbacks)
    - [Creating & Deleting Rooms](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#creating--deleting-rooms)
    - [Room Variables](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-variables)
-   - Chat & Voice Messaging
+   - [Chat & Voice Messaging](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#chat--voice-messaging)
 3) **Users**
    - Login & Logout
    - Joining & Leaving Rooms
