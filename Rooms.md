@@ -155,4 +155,4 @@ Room variables provide you with a means of storing and receiving data attached t
     // Get multiple variables
     t2, _ := room.GetVariables([]string{"team2Points", "team2Players"}) // Expected: map["team2Points": 0, "team2Players": []]
 
-## Chat & Voice Messaging
+## Messaging
