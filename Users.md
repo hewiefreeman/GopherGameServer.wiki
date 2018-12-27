@@ -2,3 +2,9 @@ A [`users.User`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/user
 
 > **Warning**: When you have a `*users.User` pointer in your code, **DO NOT** de-reference it. Instead, there are many methods for `*User` for retrieving any information about them you could possibly need. De-referencing them could cause data races (which will panic and stop the server) in the `User` fields that get locked for synchronizing access.
 
+## Login and Logout
+Logging in should be taken care of almost entirely by the client API. If you want to run your own code as a client is logging in, use the [`gopher.SetLoginCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetLoginCallback) method to set a callback that runs when a client attempts to log in. You can even use the callback to check the client's input and decide if the client should be able to log in or not.
+
+Logging out can be taken care of by either the server or client API. You can kick a `User` from the server with the [`*User.Kick()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.Kick) method, or the [`*User.Logout()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.Logout) method if you want to log out a specific connection when using the [`ServerSettings.MultiConnect`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) feature.
+
+## Joining & Leaving Rooms
