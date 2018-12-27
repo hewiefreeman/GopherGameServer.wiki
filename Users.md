@@ -32,4 +32,42 @@ The `*User.Join()` method takes in a `User` and a connection ID `string` as para
 
 
 ## User Variables
-a `User` variable is much like a `Room` variable, but instead the variable is attached to a `User`. The methods for getting and setting `User` variables are exactly the same as for `Room`s: [`*User.SetVariable()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.SetVariable), [`*User.SetVariables()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.SetVariables), [`*User.GetVariable()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.GetVariable), and [`*User.GetVariables()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.GetVariables). If you haven't already, check out the usage section for [Room Variables](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-variables) to get a better understanding of how to set `User` variables as well.
+A `User` variable is exactly like a `Room` variable, but instead, the variable is attached to a `User`. The methods for getting and setting `User` variables are exactly the same as for `Room`s: [`*User.SetVariable()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.SetVariable), [`*User.SetVariables()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.SetVariables), [`*User.GetVariable()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.GetVariable), and [`*User.GetVariables()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.GetVariables). If you haven't already, check out the usage section for [Room Variables](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-variables) to get a better understanding of how to set `User` variables as well. When setting a `User` variable, you of course will be using a `User` object instead.
+
+## Initiating and Revoking Room Invites
+A client logged in as a `User` can create a private room from the client API if your server settings allow it. They can also invite and revoke other `Users` to their private rooms all on their own. But if you, for instance, make a private `Room` created by the server and it needs a roster, you can use the [`*Room.AddInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room.AddInvite) and [`*Room.RemoveInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room.RemoveInvite) methods. You can also force a `User` to invite another `User` with the [`*User.Invite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.Invite) method:
+
+    // Get a User
+    user1, userErr1 := users.Get("billyBob")
+    if userErr1 != nil {
+        return userErr1
+    }
+    
+    // Get another User
+    user2, userErr2 := users.Get("billyBobJR")
+    if userErr2 != nil {
+        return userErr2
+    }
+    
+    // Make billyBob invite billyBobJR to their private room
+    invErr := user1.Invite(user2, "")
+    if invErr != nil {
+        return invErr
+    }
+
+The `*User.Invite()` method takes in a `User` and a connection ID `string` as parameters. The connection ID is only used if you have `ServerSettings.MultiConnect` enabled, otherwise a blank string can be passed. You can get a connection ID for a client by making a custom client action, and having the client call that action. Your handler function for the custom client action will receive a [`actions.Client`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client) object, which is where you can get the connection ID for that client.
+
+All the same goes for the [`*User.RevokeInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.RevokeInvite) method to remove a `User` from the private room's invite list, except it takes in a string for the `User`'s name:
+
+    // Get a User
+    user, userErr := users.Get("billyBob")
+    if userErr != nil {
+        return userErr
+    }
+    
+    // Make billyBob remove billyBobJR from their private room invite list
+    invErr := user.RevokeInvite("billyBobJR", "")
+    if invErr != nil {
+        return invErr
+    }
+
