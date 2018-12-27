@@ -1,5 +1,7 @@
 You can think of a [`rooms.Room`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#Room) as a place on the server where a [`users.User`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User) can enter to interact with other `User`s. `Room`s can be created by the server, or by a client if your custom server rules allow it. Before a `Room` can be made, the server needs to know what type of `Room`s can be made, and only those types of `Room` will be accepted for creation.
 
+> **Warning**: When you have a `*rooms.Room` pointer in your code, **DO NOT** de-reference it. Instead, there are many methods for `*Room` for retrieving any information about them you could possibly need. De-referencing them could cause data races (which will panic and stop the server) in the `Room` fields that get locked for synchronizing access.
+
 ## Room Types
 A [`RoomType`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#RoomType) defines a type of room that can be made on the server. `RoomType`s can only be created before starting the server. Here's an example of how to use the [`NewRoomType()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/rooms#NewRoomType) method to make a `RoomType`:
 
