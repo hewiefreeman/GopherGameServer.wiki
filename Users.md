@@ -1,0 +1,4 @@
+A [`users.User`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User) is a client who has logged into the service, and can now join/leave/create/etc `Room`s, and call any server actions and/or custom client actions you have created. A client who is not logged in as a `User` can still call your custom client actions, so keep that in mind! Also, if you do not plan on using the built-in SQL authentication features, it is highly recommended to make your own authentication mechanism unless the majority of your `Users` will be guests (and accounts do not matter so much).
+
+> **Warning**: When you have a `*users.User` pointer in your code, **DO NOT** de-reference it. Instead, there are many methods for `*User` for retrieving any information about them you could possibly need. De-referencing them could cause data races (which will panic and stop the server) in the `User` fields that get locked for synchronizing access.
+
