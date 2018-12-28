@@ -1,4 +1,4 @@
-A custom client action is an action on the server that you define and supply a handler function to run when a client wants to run that custom action. Your handler functions can also chose whether or not to respond to the client with some data. If an error occurred while running your handler, you can send the error back to the client via message/ID format for easily defining and checking errors on the client side.
+A custom client action is an action on the server that you define and supply a handler function to run when a client calls that custom action. Your handler functions can also chose whether or not to respond to the client with some data. If an error occurred while running your handler, you can send the error back to the client via message/ID format for easily defining and checking errors on the client side.
 
 ## Creating a Custom Client Action
 To create your own custom client action, use the [`actions.New()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#New) method **before** starting your server (during your server set-up), or the action will not be created and an error will be returned:
