@@ -46,10 +46,9 @@ Now, with all this information you can set the required entries in `gopher.Serve
             SqlPassword: "password",
             SqlDatabase: "databaseName",
         }
-        startErr := gopher.Start(&settings)
-        if startErr != nil {
-            fmt.Println(startErr)
-        }
+        
+        //
+        gopher.Start(&settings)
     }
 
 > **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing"). If you are not using an encrypted connection and do not know where to start, you can start by acquiring a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/) and reading through their (or your web/cloud hosting provider's) documentation and help sections.
@@ -72,11 +71,8 @@ You can attach custom info to an account with a [`database.AccountInfoColumn`](h
         // Register the new AccountInfoColumn "email"
         database.NewAccountInfoColumn("email", database.DataTypeVarChar, 255, 0, true, true, false)
         
-        // Start the server
-        startErr := gopher.Start(&settings)
-        if startErr != nil {
-            fmt.Println(startErr)
-        }
+        //
+        gopher.Start(&settings)
     }
 
 The first time booting after registering a new AccountInfoColumn, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table. With a custom AccountInfoColumn registered, we can continue on to customize the authentication features.
