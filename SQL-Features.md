@@ -69,7 +69,11 @@ You can attach custom info to an account with a [`database.AccountInfoColumn`](h
         }
         
         // Register the new AccountInfoColumn "email"
-        database.NewAccountInfoColumn("email", database.DataTypeVarChar, 255, 0, true, true, false)
+        emailErr := database.NewAccountInfoColumn("email", database.DataTypeVarChar, 255, 0, true, true, false)
+        if emailErr != nil {
+            Println(emailErr)
+            return
+        }
         
         //
         gopher.Start(&settings)
@@ -81,4 +85,27 @@ The first time booting after registering a new AccountInfoColumn, Gopher will ad
 There are many ways to customize the authentication features, so I think it's most logical to list them in order of relevance:
 
 ### Sign-Up
-When the server receives a sign-up request from the client API, the database package does all the heavy lifting. Using the "email" AccountInfoColumn we registered before, we
+When the server receives a sign-up request from the client API, the database package does all the heavy lifting. Using the "email" AccountInfoColumn we registered before, we can make it required for a client to supply an email as well as an account name and password by using the ['database.SetCustomSignupRequirements()'](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomSignupRequirements) method:
+
+    func main() {
+        // Enable required settings
+        settings := gopher.ServerSettings{
+            ServerName: "!s!",
+            // ...
+        }
+        
+        // Register the new AccountInfoColumn "email"
+        database.NewAccountInfoColumn("email", database.DataTypeVarChar, 255, 0, true, true, false)
+        
+        // Require the "email" AccountInfoColumn when signing up
+        custSignupErr := database.SetCustomSignupRequirements([]string{"email"})
+        if custSignupErr != nil {
+            Println(custSignupErr)
+            return
+        }
+        
+        //
+        gopher.Start(&settings)
+    }
+
+> **Note**: 
