@@ -16,6 +16,10 @@ To create your own custom client action, use the [`actions.New()`](https://godoc
         
         // Make a custom action
         err := actions.New("helloWorld", actions.DataTypeString, actionHelloWorld)
+        if err != nil {
+            fmt.Println(err)
+            return
+        }
         
         // Start the server
         gopher.Start(nil)
