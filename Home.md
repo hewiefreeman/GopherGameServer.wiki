@@ -33,7 +33,7 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - [Set-Up](https://github.com/hewiefreeman/GopherGameServer/wiki/Saving-&-Restoring#set-up)
 5) **MySQL Features**
    - Set-Up
-   - Securely Authenticating Clients
+   - Authenticating Clients
    - Custom Account Info
    - Customize Authentication Features
    - Friending
