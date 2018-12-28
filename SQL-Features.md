@@ -46,14 +46,43 @@ Now, with all this information you can set the required entries in `gopher.Serve
             SqlPassword: "password",
             SqlDatabase: "databaseName",
         }
-        gopher.Start(&settings)
+        startErr := gopher.Start(&settings)
+        if startErr != nil {
+            fmt.Println(startErr)
+        }
     }
 
-> **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing"). If you are not using an encrypted connection and do not know where to start, you can start by acquiring a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/) and reading their (or your web/cloud hosting provider's) documentation and help sections.
+> **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing"). If you are not using an encrypted connection and do not know where to start, you can start by acquiring a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/) and reading through their (or your web/cloud hosting provider's) documentation and help sections.
 
 ## Authenticating Clients
-Gopher server and the client APIs will take care of most of the work from here. With the above entries in `ServerSettings` set, Gopher will now use the database to log clients in, enable clients to sign-up, and enable friending. A client will be required to sign-up before logging in unless they log in as a guest. It is highly recommended to not use the `users.Login()` function, and now rely on the client API to send built-in commands, and let Gopher take care of the rest.
+Gopher server and the client APIs will take care of most of the work from here. With the above entries in `ServerSettings` set, Gopher will now use the database to log clients in, enable clients to sign-up, and enable friending. A client will be required to sign-up before logging in unless they log in as a guest. It is highly recommended to **not** use the `users.Login()` function, and now rely on the client API to send built-in commands, and let Gopher take care of the rest.
 
-Check out your [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation to learn how to send the built-in sign up, log in, log out, etc commands from there.
+Check out your [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation to learn how to send the built-in (sign up, log in, log out, etc) commands from there.
 
-## 
+## Custom Account Info
+You can attach custom info to an account with a [`database.AccountInfoColumn`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#AccountInfoColumn). An `AccountInfoColumn` registers a new column on the database in the table where `User` accounts are stored. You can make a new `AccountInfoColumn` with the [`database.NewAccountInfoColumn()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#NewAccountInfoColumn) method. This (like most set-up functions) can only be called **before** starting the server:
+
+    func main() {
+        // Enable required settings
+        settings := gopher.ServerSettings{
+            ServerName: "!s!",
+            // ...
+        }
+        
+        // Register the new AccountInfoColumn "email"
+        database.NewAccountInfoColumn("email", database.DataTypeVarChar, 255, 0, true, true, false)
+        
+        // Start the server
+        startErr := gopher.Start(&settings)
+        if startErr != nil {
+            fmt.Println(startErr)
+        }
+    }
+
+The first time booting after registering a new AccountInfoColumn, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table. With a custom AccountInfoColumn registered, we can continue on to customize the authentication features.
+
+## Customize Authentication Features
+There are many ways to customize the authentication features, so I think it's most logical to list them in order of relevance:
+
+### Sign-Up
+When the server receives a sign-up request from the client API, the database package does all the heavy lifting. Using the "email" AccountInfoColumn we registered before, we
