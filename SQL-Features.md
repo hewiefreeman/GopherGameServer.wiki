@@ -49,4 +49,6 @@ Now, with all this information you can set the required entries in `gopher.Serve
         gopher.Start(&settings)
     }
 
+> **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing").
+
 With these entries in `ServerSettings` set, Gopher will now use the database to log clients in, enable clients to sign-up, and enable friending. A client will be required to sign-up before logging in unless they log in as a guest.
