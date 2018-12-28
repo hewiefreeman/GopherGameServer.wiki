@@ -50,7 +50,7 @@ Responding to a client from a custom client action is easy. Just use the [`*Clie
         client.Respond("Hello, " + actionData.(string) + "!", actions.NoError())
     }
 
-The first parameter supplied to `*Client.Respond()` is the data you want to send back to the client. It can be any data type compatible with JSON. The second parameter supplied is an [`actions.ClientError`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#ClientError), which represents an error that happened while running your handler. You create `ClientError`s with the [`actions.NewError()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#NewError), or if no error should be thrown, the [`actions.NoError()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#NoError) method as shown above.
+The first parameter supplied to `*Client.Respond()` is the data you want to send back to the client. It can be any data type compatible with JSON. The second parameter supplied is an [`actions.ClientError`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#ClientError), which represents an error that happened while running your handler. You create `ClientError`s with the [`actions.NewError()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#NewError), or if no error should be thrown, use the [`actions.NoError()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#NoError) method as shown above.
 
 `NewError()` takes in two parameters: a message `string`, and ID `int`. You can define the messages and IDs however you wish.
 
