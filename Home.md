@@ -34,6 +34,6 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
 5) **MySQL Features**
    - Set-Up
    - Securely Authenticating Clients
-   - Customize Authentication Features
    - Custom Account Info
+   - Customize Authentication Features
    - Friending
