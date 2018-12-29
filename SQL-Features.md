@@ -191,7 +191,7 @@ We can capture a login request from the client API with the [`gopher.SetLoginCal
     func clientLogIn(userName string, databaseID int, receivedColumns map[string]interface{}, clientColumns map[string]interface{}) bool {
         if email, ok = clientColumns["email"].(string); !ok {
             if email != receivedColumns["email"].(string) {
-                // email provided does not match the email for the user
+                // email provided does not match the email for the user on database
                 return false
             }
             
@@ -201,6 +201,12 @@ We can capture a login request from the client API with the [`gopher.SetLoginCal
             
         }
         
-        // Allow sign up
+        // Allow log in
         return true
     }
+
+This callback takes four parameters: `userName` (`string`), `databaseID` (`int`), `receivedColumns` (`map[string]interface{}`), and `clientColumns` (`map[string]interface{}`). `userName` is the account/`User` name, `databaseID` is the index of the `User` account on the database, `receivedColumns` are the `AccountInfoColumn`s received from the database, and `clientColumns` are the client's input for the `AccountInfoColumn`s.
+
+The `receivedColumns` are only retrieved from the database if the client provided some `clientColumns`, and only those columns are retrieved. This is how you compare input from the client to data stored on the `User`'s account.
+
+The log in callback runs before a client can log in, so you can either have your callback return `true` to **allow** the log in, or `false` to **prevent** it. This is useful for verifying correct and/or formatted input.
