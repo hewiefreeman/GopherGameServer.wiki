@@ -59,7 +59,7 @@ Gopher server and the client APIs will take care of most of the work from here. 
 Check out your [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation to learn how to send the built-in (sign up, log in, log out, etc) commands from there.
 
 ## Custom Account Info
-You can attach custom info to an account with a [`database.AccountInfoColumn`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#AccountInfoColumn). An `AccountInfoColumn` registers a new column on the database in the table where `User` accounts are stored. You can make a new `AccountInfoColumn` with the [`database.NewAccountInfoColumn()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#NewAccountInfoColumn) method. This (like most set-up functions) can only be called **before** starting the server:
+You can put custom info in the accounts database with a [`database.AccountInfoColumn`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#AccountInfoColumn). An `AccountInfoColumn` registers a new column on the database in the table where `User` accounts are stored. You can make a new `AccountInfoColumn` with the [`database.NewAccountInfoColumn()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#NewAccountInfoColumn) method. This (like most set-up functions) can only be called **before** starting the server:
 
     func main() {
         // Enable required settings
@@ -132,7 +132,7 @@ Now, we can capture the input from the client API by setting the sign up callbac
         database.SetCustomSignupRequirements([]string{"email"})
 
         // Set sign up callback
-        cbErr := SetSignupCallback(clientSignUp)
+        cbErr := gopher.SetSignupCallback(clientSignUp)
         if cbErr != nil {
             fmt.Println(cbErr)
             return
@@ -148,7 +148,7 @@ Now, we can capture the input from the client API by setting the sign up callbac
             // You should return false if address is not email format
             
         } else {
-            // email is not a string
+            // email input is not a string
             return false
             
         }
@@ -164,3 +164,43 @@ The sign up callback runs before a client can sign up, so you can either have yo
 > **Note**: You can still pass `clientColumns` from the client API without using `SetCustomSignupRequirements()` or any other custom database action requirement setters. The difference is that the requirement setters will send an error back to the client if the `clientColumns` do not match the required ones. For example, if your custom requirements for changing a password include `email` and `securityAnswer`, the `clientColumns` sent from the client API for a password change request must only contain `email` and `securityAnswer`. Otherwise, an error will be sent back to the client API, and the sign up will be prevented.
 
 ## Logging In
+Similar to the sign up requirements, we can make the "email" column required for logging in as well as their account name and password by using the [`database.SetCustomLoginRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomLoginRequirements) method:
+
+    // Require the "email" AccountInfoColumn when logging in
+    database.SetCustomLoginRequirements([]string{"email"})
+
+We can capture a login request from the client API with the [`gopher.SetLoginCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetLoginCallback) method:
+
+    func main() {
+        // ........
+        
+        // Require the "email" AccountInfoColumn when logging in
+        database.SetCustomLoginRequirements([]string{"email"})
+
+        // Set log in callback
+        cbErr := gopher.SetLoginCallback(clientLogIn)
+        if cbErr != nil {
+            fmt.Println(cbErr)
+            return
+        }
+        
+        //
+        gopher.Start(&settings)
+    }
+    
+    func clientLogIn(userName string, databaseID int, receivedColumns map[string]interface{}, clientColumns map[string]interface{}) bool {
+        if email, ok = clientColumns["email"].(string); !ok {
+            if email != receivedColumns["email"].(string) {
+                // email provided does not match the email for the user
+                return false
+            }
+            
+        } else {
+            // email input is not a string
+            return false
+            
+        }
+        
+        // Allow sign up
+        return true
+    }
