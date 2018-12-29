@@ -83,7 +83,7 @@ The `NewAccountInfoColumn()` method's parameters are shows here as in the docume
 
     func NewAccountInfoColumn(name string, dataType int, maxSize int, precision int, notNull bool, unique bool, encrypt bool) error
 
-`name` is the name of the column, `dataType` should be one of the [SQL data types](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#pkg-constants) defined in the documentation, `maxSize` is the maximum size of any data inserted to the column, `precision` is the decimal precision for numeric types, `notNull` prevents any entries in that column from being null, `unique` makes sure no two same values are found in that column, and `encrypt` will encrypt the column data before inserting.
+`name` is the name of the column, `dataType` should be one of the [SQL data types](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#pkg-constants) defined in the documentation, `maxSize` is the maximum size of any data inserted to the column, `precision` is the decimal precision for numeric types, `notNull` prevents any entries in that column from being null, `unique` makes sure no two of the same values are stored in that column, and `encrypt` will encrypt the column data before inserting.
 
 The first time booting after registering a new `AccountInfoColumn`, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table. With a custom `AccountInfoColumn` registered, we can continue on to customize the authentication features.
 
@@ -118,3 +118,47 @@ Using the "email" `AccountInfoColumn` we registered before, we can make it requi
 
 Now, we can capture the input from the client API by setting the sign up callback with the [`gopher.SetSignupCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetSignupCallback) method and, for instance, send an email to the provided address:
 
+    func main() {
+        // Enable required settings
+        settings := gopher.ServerSettings{
+            ServerName: "!s!",
+            // ...
+        }
+        
+        // Register the new AccountInfoColumn "email"
+        database.NewAccountInfoColumn("email", database.DataTypeVarChar, 255, 0, true, true, false)
+        
+        // Require the "email" AccountInfoColumn when signing up
+        database.SetCustomSignupRequirements([]string{"email"})
+
+        // Set sign up callback
+        cbErr := SetSignupCallback(clientSignUp)
+        if cbErr != nil {
+            fmt.Println(cbErr)
+            return
+        }
+        
+        //
+        gopher.Start(&settings)
+    }
+    
+    func clientSignUp(userName string, clientColumns map[string]interface{}) bool {
+        if email, ok = clientColumns["email"].(string); !ok {
+            // Check if valid address format and send an email...
+            // You should return false if address is not email format
+            
+        } else {
+            // email is not a string
+            return false
+            
+        }
+        
+        // Allow sign up
+        return true
+    }
+
+This callback takes two parameters: `userName` (`string`), and `clientColumns` (`map[string]interface{}`). `userName` is the account/`User` name the client wants, and the `clientColumns` are the client's input for your defined (and in this case required) `AccountInfoColumn`s.
+
+The sign up callback runs before a client can sign up, so you can either have your callback return `true` to **allow** the sign up, or `false` to **prevent** it. This is useful for verifying correct and/or formatted input.
+
+> **Note**: You can still pass `clientColumns` from the client API without using `SetCustomSignupRequirements()` or any other custom database action requirement setters. The difference is that the requirement setters will send an error back to the client if the `clientColumns` do not match the required ones. For example, if your custom requirements for changing a password include `email` and `securityAnswer`, the `clientColumns` sent from the client API for a password change request must only contain `email` and `securityAnswer`. Otherwise, an error will be sent back to the client API, and the sign up will be prevented.
