@@ -91,7 +91,7 @@ The first time booting after registering a new `AccountInfoColumn`, Gopher will 
 There are many ways to customize the authentication features, so I think it's most logical to list them in order of relevance:
 
 ### Sign-Up
-When the server receives a sign-up request from the client API, the database package does all the heavy lifting. Using the "email" `AccountInfoColumn` we registered before, we can make it required for a client to supply an email as well as an account name and password by using the ['database.SetCustomSignupRequirements()'](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomSignupRequirements) method:
+Using the "email" `AccountInfoColumn` we registered before, we can make it required for a client to supply an email as well as an account name and password when signing up by using the ['database.SetCustomSignupRequirements()'](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomSignupRequirements) method:
 
     func main() {
         // Enable required settings
@@ -114,4 +114,7 @@ When the server receives a sign-up request from the client API, the database pac
         gopher.Start(&settings)
     }
 
-> **Note**: 
+> **Note**: You can assign multiple custom `AccountInfoColumn`s to be requirements by adding their names to the `[]string` passed to `SetCustomSignupRequirements()`, or any other custom requirements setter method.
+
+Now, we can capture the input from the client API by setting the sign up callback with the [`gopher.SetSignupCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetSignupCallback) method and, for instance, send an email to the provided address:
+
