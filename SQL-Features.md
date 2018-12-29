@@ -79,13 +79,19 @@ You can attach custom info to an account with a [`database.AccountInfoColumn`](h
         gopher.Start(&settings)
     }
 
-The first time booting after registering a new AccountInfoColumn, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table. With a custom AccountInfoColumn registered, we can continue on to customize the authentication features.
+The `NewAccountInfoColumn()` method's parameters are shows here as in the documentation:
+
+    func NewAccountInfoColumn(name string, dataType int, maxSize int, precision int, notNull bool, unique bool, encrypt bool) error
+
+`name` is the name of the column, `dataType` should be one of the [SQL data types](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#pkg-constants) defined in the documentation, `maxSize` is the maximum size of any data inserted to the column, `precision` is the decimal precision for numeric types, `notNull` prevents any entries in that column from being null, `unique` makes sure no two same values are found in that column, and `encrypt` will encrypt the column data before inserting.
+
+The first time booting after registering a new `AccountInfoColumn`, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table. With a custom `AccountInfoColumn` registered, we can continue on to customize the authentication features.
 
 ## Customize Authentication Features
 There are many ways to customize the authentication features, so I think it's most logical to list them in order of relevance:
 
 ### Sign-Up
-When the server receives a sign-up request from the client API, the database package does all the heavy lifting. Using the "email" AccountInfoColumn we registered before, we can make it required for a client to supply an email as well as an account name and password by using the ['database.SetCustomSignupRequirements()'](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomSignupRequirements) method:
+When the server receives a sign-up request from the client API, the database package does all the heavy lifting. Using the "email" `AccountInfoColumn` we registered before, we can make it required for a client to supply an email as well as an account name and password by using the ['database.SetCustomSignupRequirements()'](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomSignupRequirements) method:
 
     func main() {
         // Enable required settings
