@@ -54,12 +54,12 @@ Now, with all this information you can set the required entries in `gopher.Serve
 > **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing"). If you are not using an encrypted connection and do not know where to start, you can start by acquiring a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/) and reading through their (or your web/cloud hosting provider's) documentation and help sections.
 
 ## Authenticating Clients
-Gopher server and the client APIs will take care of most of the work from here. With the above entries in `ServerSettings` set, Gopher will now use the database to log clients in, enable clients to sign-up, and enable friending. A client will be required to sign-up before logging in unless they log in as a guest. It is highly recommended to **not** use the `users.Login()` function, and now rely on the client API to send built-in commands, and let Gopher take care of the rest.
+Gopher server and the client APIs will take care of most of the work from here. With the above entries in `ServerSettings` set, Gopher will now use the database to log clients in, enable clients to sign-up, and enable friending. A client will be required to sign-up before logging in unless they log in as a guest. It is highly recommended to **not** use the `users.Login()` method with the SQL features enabled. You should now rely entirely on the client API to send built-in commands, and let Gopher take care of the rest.
 
-Check out your [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation to learn how to send the built-in (sign up, log in, log out, etc) commands from there. All the authentication commands and their usages are explained in the [Customize Authentication Features]() section.
+Check out your [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation to learn how to send the built-in (sign up, log in, log out, change password, etc) commands from there. All the authentication commands and their usages are explained in the [Customize Authentication Features](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#customize-authentication-features) section.
 
 ## Custom Account Info
-You can put custom info in the accounts database with a [`database.AccountInfoColumn`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#AccountInfoColumn). An `AccountInfoColumn` registers a new column on the database in the table where `User` accounts are stored. You can make a new `AccountInfoColumn` with the [`database.NewAccountInfoColumn()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#NewAccountInfoColumn) method. This (like most set-up functions) can only be called **before** starting the server:
+You can make a custom column in the accounts database with a [`database.AccountInfoColumn`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#AccountInfoColumn). An `AccountInfoColumn` registers a new column on the database in the table where `User` accounts are stored, and should only be used to store information that rarely change (like email, date of birth, verification codes, etc). You can make a new `AccountInfoColumn` with the [`database.NewAccountInfoColumn()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#NewAccountInfoColumn) method. This (like most set-up functions) can only be called **before** starting the server:
 
     func main() {
         // Enable required settings
@@ -237,4 +237,47 @@ You can replace the `User` name requirement for logging in with any defined `Acc
 Now when a client sends a log in request, the server will search for an entry in the "email" `AccountInfoColumn` that matches the login input from the client. So, instead of using an account's name and password, clients now use the "email" `AccountInfoColumn` and password to log in (of course including any other custom requirements).
 
 ## Changing `AccountInfoColumn` data
-The client API can send a command that changes the data in an `AccountInfoColumn` for their account. You can set custom requirements for it, just like the rest of the requirement setters with the [`database.SetCustomAccountInfoChangeRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomAccountInfoChangeRequirements) method:
+The client API can send a command that changes the data in an `AccountInfoColumn` for their account. You can set custom requirements for this command, just like the rest of the requirement setters with the [`database.SetCustomAccountInfoChangeRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomAccountInfoChangeRequirements) method:
+
+    // Require the "email" AccountInfoColumn when changing an AccountInfoColumn's data
+    database.SetCustomAccountInfoChangeRequirements([]string{"email"})
+
+> **Note**: A client must be logged in to change an `AccountInfoColumn`'s data for their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
+
+We can capture an `AccountInfoColumn` change request from the client API with the [`gopher.SetAccountInfoChangeCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetAccountInfoChangeCallback) method:
+
+    func main() {
+        // ........
+        
+        // Require the "email" AccountInfoColumn when changing an AccountInfoColumn's data
+        database.SetCustomLoginRequirements([]string{"email"})
+
+        // Set account info change callback
+        cbErr := gopher.SetAccountInfoChangeCallback(clientAccountInfoChange)
+        if cbErr != nil {
+            fmt.Println(cbErr)
+            return
+        }
+        
+        //
+        gopher.Start(&settings)
+    }
+    
+    func clientAccountInfoChange(userName string, databaseID int, receivedColumns map[string]interface{}, clientColumns map[string]interface{}) bool {
+        if email, ok = clientColumns["email"].(string); !ok {
+            if email != receivedColumns["email"].(string) {
+                // email provided does not match the email for the user on database
+                return false
+            }
+            
+        } else {
+            // email input is not a string
+            return false
+            
+        }
+        
+        // Allow info change
+        return true
+    }
+
+The info change callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that prevents the info change if `false` is returned (like in the example above).
