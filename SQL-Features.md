@@ -280,7 +280,7 @@ We can capture an `AccountInfoColumn` change request from the client API with th
         return true
     }
 
-The info change callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that prevents the info change if `false` is returned (like in the example above).
+The info change callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that, when `false`, prevents the password change (like in the example above).
 
 ### Changing an account's password
 The client API can send a command that changes their account password. You can set custom requirements for this command, just like the rest of the requirement setters with the [`database.SetCustomPasswordChangeRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomPasswordChangeRequirements) method:
@@ -326,4 +326,52 @@ We can capture a password change request from the client API with the [`gopher.S
         return true
     }
 
-The password change callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that prevents the password change if `false` is returned (like in the example above).
+The password change callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that, when `false`, prevents the password change (like in the example above).
+
+### Deleting an account
+The client API can send a command deletes their account. You can set custom requirements for this command, just like the rest of the requirement setters with the [`database.SetCustomDeleteAccountRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomDeleteAccountRequirements) method:
+
+    // Require the "email" AccountInfoColumn when deleting an account
+    database.SetCustomDeleteAccountRequirements([]string{"email"})
+
+> **Note**: A client must be logged in to delete their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
+
+We can capture a delete account request from the client API with the [`gopher.SetDeleteAccountCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetDeleteAccountCallback) method:
+
+    func main() {
+        // ........
+        
+        // Require the "email" AccountInfoColumn when deleting an account
+        database.SetCustomDeleteAccountRequirements([]string{"email"})
+        
+        // Set delete account callback
+        cbErr := gopher.SetDeleteAccountCallback(clientDeleteAccount)
+        if cbErr != nil {
+            fmt.Println(cbErr)
+            return
+        }
+        
+        //
+        gopher.Start(&settings)
+    }
+    
+    func clientDeleteAccount(userName string, databaseID int, receivedColumns map[string]interface{}, clientColumns map[string]interface{}) bool {
+        if email, ok = clientColumns["email"].(string); !ok {
+            if email != receivedColumns["email"].(string) {
+                // email provided does not match the email for the user on database
+                return false
+            }
+            
+        } else {
+            // email input is not a string
+            return false
+            
+        }
+        
+        // Allow account delete request
+        return true
+    }
+
+The delete account callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that, when `false`, prevents the account from being deleted (like in the example above).
+
+## Auto-Login (Remember Me)
