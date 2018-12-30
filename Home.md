@@ -35,6 +35,6 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - [Set-Up](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#set-up)
    - Authenticating Clients
    - Custom Account Info
-   - Customize Authentication Features
+   - Customizing Authentication Features
    - Auto-Login (Remember Me)
    - Friending
