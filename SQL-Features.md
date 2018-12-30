@@ -375,3 +375,12 @@ We can capture a delete account request from the client API with the [`gopher.Se
 The delete account callback's parameters are exactly the same as the [log in callback's](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#logging-in), and returns a `bool` that, when `false`, prevents the account from being deleted (like in the example above).
 
 ## Auto-Login (Remember Me)
+The auto-login feature, like all the other SQL features, is taken care of by the client API and Gopher. The only thing you need to do to set it up on the server side is enable `RememberMe` in [`gopher.ServerSettings`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings):
+
+    settings := gopher.ServerSettings{
+            // .....
+            
+            RememberMe: true,
+    }
+
+Now, a client can send a login request with a remember me boolean that when true will save a key pair in the database that will now log the user in automatically the next time they connect to the server.
