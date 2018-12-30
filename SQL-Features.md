@@ -163,7 +163,7 @@ The sign up callback runs before a client can sign up, so you can either have yo
 
 > **Note**: You can still pass `clientColumns` from the client API without using `SetCustomSignupRequirements()` or any other custom database action requirement setters. The difference is that the requirement setters will send an error back to the client if the `clientColumns` do not match the required ones. For example, if your custom requirements for changing a password include `email` and `securityAnswer`, the `clientColumns` sent from the client API for a password change request must only contain `email` and `securityAnswer`. Otherwise, an error will be sent back to the client API, and the sign up will be prevented.
 
-## Logging In
+### Logging In
 Similar to the sign up requirements, we can make the "email" column required for logging in as well as their account name and password by using the [`database.SetCustomLoginRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomLoginRequirements) method:
 
     // Require the "email" AccountInfoColumn when logging in
@@ -210,3 +210,28 @@ This callback takes four parameters: `userName` (`string`), `databaseID` (`int`)
 The `receivedColumns` are only retrieved from the database if the client provided some `clientColumns`, and only those columns are retrieved. This is how you compare input from the client to data stored on the `User`'s account.
 
 The log in callback runs before a client can log in, so you can either have your callback return `true` to **allow** the log in, or `false` to **prevent** it. This is useful for verifying correct and/or formatted input.
+
+### Logging In With an `AccountInfoColumn`
+You can replace the `User` name requirement for logging in with any defined `AccountInfoColumn` with the `CustomLoginColumn` entry in [`gopher.ServerSettings`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings):
+
+    func main() {
+        settings := gopher.ServerSettings{
+            // ...
+            
+            // Enable SQL features
+            SqlIP: "localhost",
+            SqlPort: 3306,
+            SqlProtocol: "tcp",
+            SqlUser: "userName",
+            SqlPassword: "password",
+            SqlDatabase: "databaseName",
+            
+            // Set custom login column
+            CustomLoginColumn: "email",
+        }
+        
+        //
+        gopher.Start(&settings)
+    }
+
+Now when a client sends a login request, the server will search for an entry in the "email" `AccountInfoColumn` that matches the login input from the client. So, instead of using an account name and password, clients now use the "email" `AccountInfoColumn` and a password to log in.
