@@ -73,5 +73,19 @@ All the same goes for the [`*User.RevokeInvite()`](https://godoc.org/github.com/
         return invErr
     }
 
+## User Status
+All `User`s have a "status". This is just an `int` that you can change with the [`*User.SetStatus()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.SetStatus) method.
+
+    user.SetStatus(users.StatusIdle)
+
+You can either define the `User` statuses yourself, or use the built-in [`User` statuses](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#pkg-constants):
+
+  - `users.StatusAvailable`
+  - `users.StatusInGame`
+  - `users.StatusIdle`
+  - `users.StatusOffline`
+
+> **Note**: When a `User` changes their status and you have SQL features enabled, all friends will be sent a status change message that you can capture with the client API. Read more about friending and capturing status changes in the [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation.
+
 ## Messaging
 Messaging for `User`s is taken care of entirely by the client API. Check out the documentation and usage for the client API you are using. To enable voice chat on the server, check out the [Voice Chat](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#voice-chat) section for Rooms.
