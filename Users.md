@@ -88,4 +88,10 @@ You can either define the `User` statuses yourself, or use the built-in [`User` 
 > **Note**: When a `User` changes their status and you have SQL features enabled, all friends will be sent a status change message that you can capture with the client API. Read more about friending and capturing status changes in the [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation.
 
 ## Messaging
-Messaging for `User`s is taken care of entirely by the client API. Check out the documentation and usage for the client API you are using. To enable voice chat on the server, check out the [Voice Chat](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#voice-chat) section for Rooms.
+Chat and voice messaging for `User`s is taken care of entirely by the client API. Check out the documentation and usage for the client API you are using. To enable voice chat on the server, check out the [Voice Chat](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#voice-chat) section for Rooms.
+
+You can send a [data message](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#data-messages) directly to a user with the [`*User.DataMessage()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/users#User.DataMessage) method:
+
+    user.DataMessage("hello!", "")
+
+The first parameter (the message) accepts and sends any data type compatible with JSON directly to the `User`. The second parameter (connID) is the connection ID of the client. The connection ID is only used if you have `ServerSettings.MultiConnect` enabled, otherwise a blank string can be passed.  You can get a connection ID for a client by making a custom client action, and having the client call that action. Your handler function for the custom client action will receive a [`actions.Client`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client) object, which is where you can get the connection ID for that client.
