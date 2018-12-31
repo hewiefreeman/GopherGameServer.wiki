@@ -383,4 +383,7 @@ The auto-login feature, like all the other SQL features, is taken care of by the
             RememberMe: true,
     }
 
-Now, a client can send a login request with a remember me boolean that when true will save a key pair in the database. The key pair will now be used to log the user in automatically the next time they connect to the server.
+Now, a client can send a login request with a remember me boolean that when `true` will save a key pair in the database. The key pair will now be used to log the user in automatically the next time they connect to the server, and will make a new key for the client every time they auto-login.
+
+## Friending
+Friending is done entirely from the client side. Read the [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation to learn how to work with friending.
