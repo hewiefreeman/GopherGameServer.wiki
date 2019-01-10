@@ -1,1 +1,1 @@
-If you notice there is any lacking information, missing features, or bad explanations, please [open an issue](https://github.com/hewiefreeman/GopherGameServer/issues). All requests are acceptable and will be taken into consideration, so don't be afraid to ask or report something!
+If you notice there is lacking information, missing features, or bad explanations, please [open an issue](https://github.com/hewiefreeman/GopherGameServer/issues). All requests are acceptable and will be taken into consideration, so don't be afraid to ask or report something!
