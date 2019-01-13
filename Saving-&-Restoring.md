@@ -30,4 +30,4 @@ package main
         gopher.Start(&settings)
     }
 
-The `RecoveryLocation` must be a valid folder location on your system, and have proper permissions to read/write. If not, your recovery files might not get saved!
+The `RecoveryLocation` must be a valid folder location on your system, and have proper permissions to read/write. If not, your recovery files might not get saved.
