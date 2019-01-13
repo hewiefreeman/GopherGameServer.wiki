@@ -334,7 +334,7 @@ The client API can send a command deletes their account. You can set custom requ
     // Require the "email" AccountInfoColumn when deleting an account
     database.SetCustomDeleteAccountRequirements([]string{"email"})
 
-> **Note**: A client must be logged in to delete their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
+> **Note**: A client must be logged out to delete their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
 
 We can capture a delete account request from the client API with the [`gopher.SetDeleteAccountCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetDeleteAccountCallback) method:
 
