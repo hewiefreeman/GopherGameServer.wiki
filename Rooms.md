@@ -86,7 +86,7 @@ Now, when a `User` enters a `Room` of type "gameRoom", all other `User`s in the 
         // u := roomUser.User()
     }
     
-    func onLeaveGameRoom(room *rooms.Room, roomUser *core.RoomUser) {
+    func onLeaveGameRoom(room *core.Room, roomUser *core.RoomUser) {
         // Code to run after a User leaves a Room of type "gameRoom"
         // To get the *User:
         // u := roomUser.User()
@@ -124,7 +124,7 @@ The methods to create and delete `Room`s are [`core.NewRoom()`](https://godoc.or
         gopher.Start(nil)
     }
     
-    func deleteRoom(room *rooms.Room) {
+    func deleteRoom(room *core.Room) {
         // Sleep goroutine for 15 seconds
         time.Sleep(time.Second * 15)
         
