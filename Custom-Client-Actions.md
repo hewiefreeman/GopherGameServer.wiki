@@ -3,31 +3,33 @@ A custom client action is an action on the server that you define and supply a h
 ## :blue_book: Creating a Custom Client Action
 To create your own custom client action, use the [`actions.New()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#New) method **before** starting your server (during your server set-up), or the action will not be created and an error will be returned:
 
-    package main
-    
-    import (
-        "github.com/hewiefreeman/GopherGameServer"
-        "github.com/hewiefreeman/GopherGameServer/actions"
-    )
-    
-    func main() {
-        
-        // ...
-        
-        // Make a custom action
-        err := actions.New("helloWorld", actions.DataTypeString, actionHelloWorld)
-        if err != nil {
-            fmt.Println(err)
-            return
-        }
-        
-        // Start the server
-        gopher.Start(nil)
-    }
-    
-    func actionHelloWorld(actionData interface{}, client *actions.Client) {
-        fmt.Println("Hello, " + actionData.(string) + "!")
-    }
+``` go
+package main
+
+import (
+	"github.com/hewiefreeman/GopherGameServer"
+	"github.com/hewiefreeman/GopherGameServer/actions"
+)
+
+func main() {
+
+	// ...
+
+	// Make a custom action
+	err := actions.New("helloWorld", actions.DataTypeString, actionHelloWorld)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	// Start the server
+	gopher.Start(nil)
+}
+
+func actionHelloWorld(actionData interface{}, client *actions.Client) {
+	fmt.Println("Hello, " + actionData.(string) + "!")
+}
+```
 
 I started off by creating a new custom client action and then ran the server. The action's name is "helloWorld", it accepts only `string`s as it's data type, and will run the function `actionHelloWorld()` when called. Now, a client can call the "helloWorld" action with a string attached as [**input**] from the client API, and the console will print, "Hello, [**input**]!".
 
@@ -50,9 +52,11 @@ Notice the handler function `actionHelloWorld()` in the above example takes in t
 ## :blue_book: Responding to a Custom Client Action
 Responding to a client from a custom client action is easy. Just use the [`*Client.Respond()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client.Respond) method. Let's see how we could have responded to the example we used before:
 
-    func actionHelloWorld(actionData interface{}, client *actions.Client) {
-        client.Respond("Hello, " + actionData.(string) + "!", actions.NoError())
-    }
+``` go
+func actionHelloWorld(actionData interface{}, client *actions.Client) {
+	client.Respond("Hello, " + actionData.(string) + "!", actions.NoError())
+}
+```
 
 The first parameter supplied to `*Client.Respond()` is the data you want to send back to the client. It can be any data type compatible with JSON. The second parameter supplied is an [`actions.ClientError`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#ClientError), which represents an error that happened while running your handler. You create `ClientError`s with the [`actions.NewError()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#NewError), or if no error should be thrown, use the [`actions.NoError()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#NoError) method as shown above.
 
