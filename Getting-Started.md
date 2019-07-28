@@ -1,4 +1,4 @@
-## Set-Up
+## :blue_book: Set-Up
 
 ### Installing
 If you have not done so already, you should first download the dependencies:
@@ -38,7 +38,7 @@ The method `gopher.Start()` blocks the thread that it is called on until the ser
 
 The methods `Pause()`, `Resume()`, and `ShutDown()` can be called just like `Start()` in the above example. Their functionalities are pretty self-explanatory, and you can read more about them in the documentation by clicking the links above.
 
-## Core Server Settings
+## :blue_book: Core Server Settings
 When starting the Gopher Game Server, you can pass a properly filled [`ServerSettings`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) struct:
 
     package main
@@ -74,7 +74,7 @@ There are too many `ServerSettings` to go through in this section, but here are 
 
 More `ServerSettings` will be explained in other sections when they are necessary for certain features. In the mean time, you can take a look at the [documentation](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) on `ServerSettings`.
 
-## Server Callbacks
+## :blue_book: Server Callbacks
 The server callbacks will run a function you make in your code when a specific action happens on the server. You can set a server callback with the setter functions in the `gopher` package. Lets take a look at a few of the most basic server callbacks:
 
     package main
@@ -152,7 +152,7 @@ There are still a few more server callbacks that we will not go over here, but y
   - [SetAccountInfoChangeCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetAccountInfoChangeCallback)
   - [SetPasswordChangeCallback](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetPasswordChangeCallback)
 
-## Macro Commands
+## :blue_book: Macro Commands
 Gopher Game Server accepts basic commands in the console, commonly referred to as "macro" commands. You can do all the basic things like pause, resume, and shut down the server, as well as other useful commands. After successfully booting the server, you will see an input in your console labeled `[Gopher] Command:`. This is where you can enter any of the macro commands. For this section I think it's easiest to list them all and explain how to use them:
 
   - `pause`: Pauses the server
