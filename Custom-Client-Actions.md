@@ -1,6 +1,6 @@
 A custom client action is an action on the server that you define and supply a handler function to run when a client calls that custom action. Your handler functions can also chose whether or not to respond to the client with some data. If an error occurred while running your handler, you can send the error back to the client via message/ID format for easily defining and checking errors on the client side.
 
-## Creating a Custom Client Action
+## :blue_book: Creating a Custom Client Action
 To create your own custom client action, use the [`actions.New()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#New) method **before** starting your server (during your server set-up), or the action will not be created and an error will be returned:
 
     package main
@@ -47,7 +47,7 @@ Notice the handler function `actionHelloWorld()` in the above example takes in t
   - [**`*Client.ConnectionID()`**](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client.ConnectionID): The connection ID of the client (when using [`ServerSettings.MultiConnect`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) feature)
   - [**`*Client.User()`**](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client.User): The `User` object of the client
 
-## Responding to a Custom Client Action
+## :blue_book: Responding to a Custom Client Action
 Responding to a client from a custom client action is easy. Just use the [`*Client.Respond()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client.Respond) method. Let's see how we could have responded to the example we used before:
 
     func actionHelloWorld(actionData interface{}, client *actions.Client) {
