@@ -58,4 +58,4 @@ The first parameter supplied to `*Client.Respond()` is the data you want to send
 
 `NewError()` takes in two parameters: a message `string`, and ID `int`. You can define the messages and IDs however you wish.
 
-> **Note**: When supplying a `NewError()` to `*Client.Respond()`, only the error will be sent to the client. Any data you entered for the first parameter will be discarded, so it's best to pass `nil` as the first argument when responding with a `ClientError`.
+> :memo: **Note**: When supplying a `NewError()` to `*Client.Respond()`, only the error will be sent to the client. Any data you entered for the first parameter will be discarded, so it's best to pass `nil` as the first argument when responding with a `ClientError`.
