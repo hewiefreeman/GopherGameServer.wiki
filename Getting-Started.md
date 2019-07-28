@@ -34,7 +34,7 @@ The `Start()` method starts the server:
 
 The method `gopher.Start()` blocks the thread that it is called on until the server shuts down, so any server initialization must be done before calling `Start()` on the main thread. It also will return an `error` if the server didn't start or shut down correctly, or if there is an unexpected error while running. Most server initialization methods will return an error if called after starting the server anyway. In the above example, we've passed nil to `Start()` to run the server with all the [default core server settings](https://github.com/hewiefreeman/GopherGameServer/blob/f4c0f30db00c34e0698f41c08360055f95e376a0/server.go#L152). The next section will tell you more about the core server settings and their functionalities.
 
-> **Note**: It is highly recommended to keep an error handler on your `Start()` because there are many errors that could happen while starting the server, especially when you start enabling a bunch of features. Just keep in mind, I will not put error handing in the rest of the examples in the wiki for simplicity's sake.
+> :memo: **Note**: It is highly recommended to keep an error handler on your `Start()` because there are many errors that could happen while starting the server, especially when you start enabling a bunch of features. Just keep in mind, I will not put error handing in the rest of the examples in the wiki for simplicity's sake.
 
 The methods `Pause()`, `Resume()`, and `ShutDown()` can be called just like `Start()` in the above example. Their functionalities are pretty self-explanatory, and you can read more about them in the documentation by clicking the links above.
 
