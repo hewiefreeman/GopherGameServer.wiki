@@ -5,29 +5,31 @@ Each time the server saves it's state, it makes a new `.gsf` file in the specifi
 ## :blue_book: Set-Up
 Setting up the save and restore feature requires two entries in [`gopher.ServerSettings`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) to be set: `EnableRecovery`, and `RecoveryLocation`. Ex:
 
+``` go
 package main
-    
-    import (
-        "github.com/hewiefreeman/GopherGameServer"
-    )
-    
-    func main() {
-        settings := gopher.ServerSettings{
-            ServerName: "!s!",
-            MaxConnections: 10000,
-            
-            HostName: "http://example.com",
-            HostAlias: "http://www.example.com",
-            IP: "192.168.1.1",
-            Port: 8080,
-            
-            OriginOnly: true,
-            
-            // Enable save & recovery and set save folder
-            EnableRecovery: true,
-            RecoveryLocation: "C:/your/save/folder",
-        }
-        gopher.Start(&settings)
-    }
+
+import (
+	"github.com/hewiefreeman/GopherGameServer"
+)
+
+func main() {
+	settings := gopher.ServerSettings{
+		ServerName: "!s!",
+		MaxConnections: 10000,
+
+		HostName: "http://example.com",
+		HostAlias: "http://www.example.com",
+		IP: "192.168.1.1",
+		Port: 8080,
+
+		OriginOnly: true,
+
+		// Enable save & recovery and set save folder
+		EnableRecovery: true,
+		RecoveryLocation: "C:/your/save/folder",
+	}
+	gopher.Start(&settings)
+}
+```
 
 The `RecoveryLocation` must be a valid folder location on your system, and have proper permissions to read/write. If not, your recovery files might not get saved.
