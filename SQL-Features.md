@@ -51,7 +51,7 @@ Now, with all this information you can set the required entries in `gopher.Serve
         gopher.Start(&settings)
     }
 
-> **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing"). If you are not using an encrypted connection and do not know where to start, you can start by acquiring a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/) and reading through their (or your web/cloud hosting provider's) documentation and help sections.
+> :warning: **Warning**: As stated in the above comment, it is highly recommended to use an encrypted TLS/SSL connection when using the SQL features, or sensitive account information can be compromised with network "snooping" (AKA "sniffing"). If you are not using an encrypted connection and do not know where to start, you can start by acquiring a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/) and reading through their (or your web/cloud hosting provider's) documentation and help sections.
 
 ## :blue_book: Authenticating Clients
 Gopher server and the client APIs will take care of most of the work from here. With the above entries in `ServerSettings` set, Gopher will now use the database to log clients in, enable clients to sign-up, and enable friending. A client will be required to sign-up before logging in unless they log in as a guest. It is highly recommended to **not** use the `core.Login()` method with the SQL features enabled. You should now rely entirely on the client API to send built-in commands, and let Gopher take care of the rest.
@@ -114,7 +114,7 @@ Using the "email" `AccountInfoColumn` we registered before, we can make it requi
         gopher.Start(&settings)
     }
 
-> **Note**: You can assign multiple custom `AccountInfoColumn`s to be requirements by adding their names to the `[]string` passed to `SetCustomSignupRequirements()`, or any other custom requirements setter method.
+> :memo: **Note**: You can assign multiple custom `AccountInfoColumn`s to be requirements by adding their names to the `[]string` passed to `SetCustomSignupRequirements()`, or any other custom requirements setter method.
 
 Now, we can capture the input from the client API by setting the sign up callback with the [`gopher.SetSignupCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetSignupCallback) method and, for instance, send an email to the provided address:
 
@@ -161,7 +161,7 @@ This callback takes two parameters: `userName` (`string`), and `clientColumns` (
 
 The sign up callback runs before a client can sign up, so you can either have your callback return `true` to **allow** the sign up, or `false` to **prevent** it. This is useful for verifying correct and/or formatted input.
 
-> **Note**: You can still pass `clientColumns` from the client API without using `SetCustomSignupRequirements()` or any other custom database action requirement setters. The difference is that the requirement setters will send an error back to the client if the `clientColumns` do not match the required ones. For example, if your custom requirements for changing a password include `email` and `securityAnswer`, the `clientColumns` sent from the client API for a password change request must only contain `email` and `securityAnswer`. Otherwise, an error will be sent back to the client API, and the sign up will be prevented.
+> :memo: **Note**: You can still pass `clientColumns` from the client API without using `SetCustomSignupRequirements()` or any other custom database action requirement setters. The difference is that the requirement setters will send an error back to the client if the `clientColumns` do not match the required ones. For example, if your custom requirements for changing a password include `email` and `securityAnswer`, the `clientColumns` sent from the client API for a password change request must only contain `email` and `securityAnswer`. Otherwise, an error will be sent back to the client API, and the sign up will be prevented.
 
 ### Logging in
 Similar to the sign up requirements, we can make the "email" column required for logging in as well as their account name and password by using the [`database.SetCustomLoginRequirements()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#SetCustomLoginRequirements) method:
@@ -242,7 +242,7 @@ The client API can send a command that changes the data in an `AccountInfoColumn
     // Require the "email" AccountInfoColumn when changing an AccountInfoColumn's data
     database.SetCustomAccountInfoChangeRequirements([]string{"email"})
 
-> **Note**: A client must be logged in to change an `AccountInfoColumn`'s data for their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
+> :memo: **Note**: A client must be logged in to change an `AccountInfoColumn`'s data for their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
 
 We can capture an `AccountInfoColumn` change request from the client API with the [`gopher.SetAccountInfoChangeCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetAccountInfoChangeCallback) method:
 
@@ -288,7 +288,7 @@ The client API can send a command that changes their account password. You can s
     // Require the "email" AccountInfoColumn when changing a password
     database.SetCustomPasswordChangeRequirements([]string{"email"})
 
-> **Note**: A client must be logged in to change their password, but they still need to at least supply the correct old password for the account (not including your custom requirements).
+> :memo: **Note**: A client must be logged in to change their password, but they still need to at least supply the correct old password for the account (not including your custom requirements).
 
 We can capture a password change request from the client API with the [`gopher.SetPasswordChangeCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetPasswordChangeCallback) method:
 
@@ -334,7 +334,7 @@ The client API can send a command deletes their account. You can set custom requ
     // Require the "email" AccountInfoColumn when deleting an account
     database.SetCustomDeleteAccountRequirements([]string{"email"})
 
-> **Note**: A client must be logged out to delete their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
+> :memo: **Note**: A client must be logged out to delete their account, but they still need to at least supply the correct password for the account (not including your custom requirements).
 
 We can capture a delete account request from the client API with the [`gopher.SetDeleteAccountCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#SetDeleteAccountCallback) method:
 
