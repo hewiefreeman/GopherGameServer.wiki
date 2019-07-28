@@ -55,7 +55,7 @@ A client logged in as a `User` can create a private room from the client API if 
         return invErr
     }
 
-> **Note**: When successfully invited to a private room, a `User` is added to an "invite list" which keeps track of who can join the room. You remove `User`s from the invite list by using the [`*Room.RemoveInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.RemoveInvite) or [`*User.RevokeInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.RevokeInvite) methods.
+> :memo: **Note**: When successfully invited to a private room, a `User` is added to an "invite list" which keeps track of who can join the room. You remove `User`s from the invite list by using the [`*Room.RemoveInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.RemoveInvite) or [`*User.RevokeInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.RevokeInvite) methods.
 
 The `*User.Invite()` method takes in a `User` and a connection ID `string` as parameters. The connection ID is only used if you have `ServerSettings.MultiConnect` enabled, otherwise a blank string can be passed. You can get a connection ID for a client by making a custom client action, and having the client call that action. Your handler function for the custom client action will receive a [`actions.Client`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client) object, which is where you can get the connection ID for that client.
 
@@ -85,7 +85,7 @@ You can either define the `User` statuses yourself, or use the built-in [`User` 
   - `core.StatusIdle`
   - `core.StatusOffline`
 
-> **Note**: When a `User` changes their status and you have SQL features enabled, all friends will be sent a status change message that you can capture with the client API. Read more about friending and capturing status changes in the [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation.
+> :memo: **Note**: When a `User` changes their status and you have SQL features enabled, all friends will be sent a status change message that you can capture with the client API. Read more about friending and capturing status changes in the [client API](https://github.com/hewiefreeman/GopherGameServer#client-apis) documentation.
 
 ## :blue_book: Messaging
 Chat and voice messaging for `User`s is taken care of entirely by the client API. Check out the documentation and usage for the client API you are using. To enable voice chat on the server, check out the [Voice Chat](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#voice-chat) section for Rooms.
