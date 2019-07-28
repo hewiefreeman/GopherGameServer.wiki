@@ -1,4 +1,4 @@
-## Gopher Game Server Wiki
+## :books: Gopher Game Server Wiki
 
 Welcome! Here you will find a whole bunch of useful information on everything from how to get started, to explanations on how to use advanced server and client API features. The beauty of Gopher is that you don't need to be a Golang wizard to use all of it's features, so don't be afraid to go straight to a section you want to know about first!
 
