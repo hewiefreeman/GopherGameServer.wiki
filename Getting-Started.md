@@ -18,49 +18,48 @@ The root package `gopher` has 4 main methods: [`Start()`](https://godoc.org/gith
 
 The `Start()` method starts the server:
 
-    package main
-    
-    import (
-        "github.com/hewiefreeman/GopherGameServer"
-        "fmt"
-    )
-    
-    func main() {
-        startErr := gopher.Start(&settings)
-        if startErr != nil {
-            fmt.Println(startErr)
-        }
-    }
+``` go
+package main
 
-The method `gopher.Start()` blocks the thread that it is called on until the server shuts down, so any server initialization must be done before calling `Start()` on the main thread. It also will return an `error` if the server didn't start or shut down correctly, or if there is an unexpected error while running. Most server initialization methods will return an error if called after starting the server anyway. In the above example, we've passed nil to `Start()` to run the server with all the [default core server settings](https://github.com/hewiefreeman/GopherGameServer/blob/f4c0f30db00c34e0698f41c08360055f95e376a0/server.go#L152). The next section will tell you more about the core server settings and their functionalities.
+import (
+	"github.com/hewiefreeman/GopherGameServer"
+	"fmt"
+)
 
-> :memo: **Note**: It is highly recommended to keep an error handler on your `Start()` because there are many errors that could happen while starting the server, especially when you start enabling a bunch of features. Just keep in mind, I will not put error handing in the rest of the examples in the wiki for simplicity's sake.
+func main() {
+	gopher.Start(&settings)
+}
+```
+
+The method `gopher.Start()` blocks the thread that it is called on until the server shuts down, so any server initialization must be done before calling `Start()` on the main thread. In the above example, we've passed nil to `Start()` to run the server with all the [default core server settings](https://github.com/hewiefreeman/GopherGameServer/blob/f4c0f30db00c34e0698f41c08360055f95e376a0/server.go#L152). The next section will tell you more about the core server settings and their functionalities.
 
 The methods `Pause()`, `Resume()`, and `ShutDown()` can be called just like `Start()` in the above example. Their functionalities are pretty self-explanatory, and you can read more about them in the documentation by clicking the links above.
 
 ## :blue_book: Core Server Settings
 When starting the Gopher Game Server, you can pass a properly filled [`ServerSettings`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) struct:
 
-    package main
-    
-    import (
-        "github.com/hewiefreeman/GopherGameServer"
-    )
-    
-    func main() {
-        settings := gopher.ServerSettings{
-            ServerName: "!s!",
-            MaxConnections: 10000,
-            
-            HostName: "http://example.com",
-            HostAlias: "http://www.example.com",
-            IP: "192.168.1.1",
-            Port: 8080,
-            
-            OriginOnly: true,
-        }
-        gopher.Start(&settings)
-    }
+``` go
+package main
+
+import (
+	"github.com/hewiefreeman/GopherGameServer"
+)
+
+func main() {
+	settings := gopher.ServerSettings{
+		ServerName: "!s!",
+		MaxConnections: 10000,
+
+		HostName: "http://example.com",
+		HostAlias: "http://www.example.com",
+		IP: "192.168.1.1",
+		Port: 8080,
+
+		OriginOnly: true,
+	}
+	gopher.Start(&settings)
+}
+```
 
 There are too many `ServerSettings` to go through in this section, but here are some explanations for the required (and recommended) settings to start the server:
 
@@ -77,62 +76,66 @@ More `ServerSettings` will be explained in other sections when they are necessar
 ## :blue_book: Server Callbacks
 The server callbacks will run a function you make in your code when a specific action happens on the server. You can set a server callback with the setter functions in the `gopher` package. Lets take a look at a few of the most basic server callbacks:
 
-    package main
-    
-    import (
-        "github.com/hewiefreeman/GopherGameServer"
-    )
-    
-    func main() {
-        gopher.SetStartCallback(serverStarted)
-        gopher.SetPauseCallback(serverPaused)
-        gopher.SetResumeCallback(serverResumed)
-        gopher.SetShutDownCallback(serverShutDown)
-        gopher.Start(nil)
-    }
-    
-    func serverStarted() {
-        // Runs AFTER the server has successfully started
-    }
-    
-    func serverPaused() {
-        // Runs AFTER the server has successfully paused
-    }
-    
-    func serverResumed() {
-        // Runs AFTER the server has successfully resumed
-    }
-    
-    func serverShutDown() {
-        // Runs AFTER the server has successfully shut down
-    }
+``` go
+package main
+
+import (
+	"github.com/hewiefreeman/GopherGameServer"
+)
+
+func main() {
+	gopher.SetStartCallback(serverStarted)
+	gopher.SetPauseCallback(serverPaused)
+	gopher.SetResumeCallback(serverResumed)
+	gopher.SetShutDownCallback(serverShutDown)
+	gopher.Start(nil)
+}
+
+func serverStarted() {
+	// Runs AFTER the server has successfully started
+}
+
+func serverPaused() {
+	// Runs AFTER the server has successfully paused
+}
+
+func serverResumed() {
+	// Runs AFTER the server has successfully resumed
+}
+
+func serverShutDown() {
+	// Runs AFTER the server has successfully shut down
+}
+```
 
 These callbacks are easiest to work with since they don't need to accept any parameters, nor return anything. They're also pretty self-explanatory: your function is called directly after the specific server action happens. Now let's take a look at a callback that requires your function to take in some parameters and return a boolean:
 
-    package main
-    
-    import (
-        "github.com/hewiefreeman/GopherGameServer"
-        "fmt"
-    )
-    
-    func main() {
-        setErr := gopher.SetClientConnectCallback(clientConnected)
-        if setErr != nil {
-            fmt.Println(setErr)
-        }
-        gopher.Start(nil)
-    }
-    
-    func clientConnected(*http.ResponseWriter, *http.Request) bool {
-        // Runs BEFORE a client finishes handshaking server, but after
-        // the initial HTTP connection.
-        //
-        // Returns a boolean, which when false will prevent the client
-        // from finishing connecting, and send back an http.StatusForbidden
-        // message.
-        return true
-    }
+``` go
+package main
+
+import (
+	"github.com/hewiefreeman/GopherGameServer"
+	"fmt"
+)
+
+func main() {
+	setErr := gopher.SetClientConnectCallback(clientConnected)
+	if setErr != nil {
+		fmt.Println(setErr)
+	}
+	gopher.Start(nil)
+}
+
+func clientConnected(*http.ResponseWriter, *http.Request) bool {
+	// Runs BEFORE a client finishes handshaking server, but after
+	// the initial HTTP connection.
+	//
+	// Returns a boolean, which when false will prevent the client
+	// from finishing connecting, and send back an http.StatusForbidden
+	// message.
+	return true
+}
+```
 
 The client connect callback is also pretty self-explanatory, and I've provided a decent explanation on when it is called, and what the boolean is for in the above comment. This could be used to, for instance, get some user agent information from the client's HTTP connection and determine whether they can connect with some sort of white/black list.
 
