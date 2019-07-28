@@ -2,7 +2,7 @@ Gopher Game Server can save it's state when shutting down, and then restore the 
 
 Each time the server saves it's state, it makes a new `.gsf` file in the specified save folder on your system. When booting up, Gopher will search through the save file for the most recently saved state, and boot with that one.
 
-## Set-Up
+## :blue_book: Set-Up
 Setting up the save and restore feature requires two entries in [`gopher.ServerSettings`](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) to be set: `EnableRecovery`, and `RecoveryLocation`. Ex:
 
 package main
