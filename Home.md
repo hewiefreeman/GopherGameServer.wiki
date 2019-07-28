@@ -4,7 +4,7 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
 
 # :books: Usage
 
-## Table of Contents
+## :ledger: Table of Contents
 
 1) [**Getting Started**](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started)
    - [Set-Up](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#set-up)
