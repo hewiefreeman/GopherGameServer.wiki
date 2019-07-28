@@ -10,23 +10,25 @@ Logging out can be taken care of by either the server or client API. You can kic
 ## :blue_book: Joining & Leaving Rooms
 You can make a `User` join a `Room` with the [`*User.Join()`] method:
 
-    // Get a User by their name
-    user, userErr := core.GetUser("billyBob")
-    if userErr != nil {
-        return userErr
-    }
-    
-    // Get a Room
-    room, roomErr := core.GetRoom("someRoom")
-    if roomErr != nil {
-        return roomErr
-    }
-    
-    // Make User join the Room
-    joinErr := user.Join(room, "")
-    if joinErr != nil {
-        return joinErr
-    }
+``` go
+// Get a User by their name
+user, userErr := core.GetUser("billyBob")
+if userErr != nil {
+	return userErr
+}
+
+// Get a Room
+room, roomErr := core.GetRoom("someRoom")
+if roomErr != nil {
+	return roomErr
+}
+
+// Make User join the Room
+joinErr := user.Join(room, "")
+if joinErr != nil {
+	return joinErr
+}
+```
 
 The `*User.Join()` method takes in a `User` and a connection ID `string` as parameters. The connection ID is only used if you have `ServerSettings.MultiConnect` enabled, otherwise a blank string can be passed. You can get a connection ID for a client by making a [custom client action](https://github.com/hewiefreeman/GopherGameServer/wiki/Custom-Client-Actions), and having the client call that action. Your handler function for the custom client action will receive a [`actions.Client`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client) object, which is where you can get the connection ID for that client.
 
@@ -37,23 +39,25 @@ A `User` variable is exactly like a `Room` variable, but instead, the variable i
 ## :blue_book: Initiating and Revoking Room Invites
 A client logged in as a `User` can create a private room from the client API if your server settings allow it. They can also invite and revoke other `Users` to their private rooms all on their own. But if you, for instance, make a private `Room` created by the server and it needs a roster, you can use the [`*Room.AddInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.AddInvite) and [`*Room.RemoveInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.RemoveInvite) methods. You can also force a `User` to invite another `User` to their private rooms with the [`*User.Invite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.Invite) method:
 
-    // Get a User
-    user1, userErr1 := core.GetUser("billyBob")
-    if userErr1 != nil {
-        return userErr1
-    }
-    
-    // Get another User
-    user2, userErr2 := core.GetUser("billyBobJR")
-    if userErr2 != nil {
-        return userErr2
-    }
-    
-    // Make billyBob invite billyBobJR to their private room
-    invErr := user1.Invite(user2, "")
-    if invErr != nil {
-        return invErr
-    }
+``` go
+// Get a User
+user1, userErr1 := core.GetUser("billyBob")
+if userErr1 != nil {
+	return userErr1
+}
+
+// Get another User
+user2, userErr2 := core.GetUser("billyBobJR")
+if userErr2 != nil {
+	return userErr2
+}
+
+// Make billyBob invite billyBobJR to their private room
+invErr := user1.Invite(user2, "")
+if invErr != nil {
+	return invErr
+}
+```
 
 > :memo: **Note**: When successfully invited to a private room, a `User` is added to an "invite list" which keeps track of who can join the room. You remove `User`s from the invite list by using the [`*Room.RemoveInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.RemoveInvite) or [`*User.RevokeInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.RevokeInvite) methods.
 
@@ -61,22 +65,26 @@ The `*User.Invite()` method takes in a `User` and a connection ID `string` as pa
 
 All the same goes for the [`*User.RevokeInvite()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.RevokeInvite) method to remove a `User` from another `User`'s private room's invite list, except it takes in a string for the `User`'s name:
 
-    // Get a User
-    user, userErr := core.GetUser("billyBob")
-    if userErr != nil {
-        return userErr
-    }
-    
-    // Make billyBob remove billyBobJR from their private room invite list
-    invErr := user.RevokeInvite("billyBobJR", "")
-    if invErr != nil {
-        return invErr
-    }
+``` go
+// Get a User
+user, userErr := core.GetUser("billyBob")
+if userErr != nil {
+	return userErr
+}
+
+// Make billyBob remove billyBobJR from their private room invite list
+invErr := user.RevokeInvite("billyBobJR", "")
+if invErr != nil {
+	return invErr
+}
+```
 
 ## :blue_book: User Status
 All `User`s have a "status". This is just an `int` that you can change with the [`*User.SetStatus()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.SetStatus) method.
 
-    user.SetStatus(core.StatusIdle)
+``` go
+user.SetStatus(core.StatusIdle)
+```
 
 You can either define the `User` statuses yourself, or use the built-in [`User` statuses](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#pkg-constants):
 
@@ -92,6 +100,8 @@ Chat and voice messaging for `User`s is taken care of entirely by the client API
 
 You can send a [data message](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#data-messages) directly to a user with the [`*User.DataMessage()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#User.DataMessage) method:
 
-    user.DataMessage("hello!", "")
+``` go
+user.DataMessage("hello!", "")
+```
 
 The first parameter (the message) accepts and sends any data type compatible with JSON directly to the `User`. The second parameter (connID) is the connection ID of the client you wish to send to. The connection ID is only used if you have `ServerSettings.MultiConnect` enabled. A blank string will send the data message to all client connections on that `User`. You can get a connection ID for a client by making a custom client action, and having the client call that action. Your handler function for the custom client action will receive a [`actions.Client`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/actions#Client) object, which is where you can get the connection ID for that client.
