@@ -2,7 +2,7 @@ You can think of a [`core.Room`](https://godoc.org/github.com/hewiefreeman/Gophe
 
 > **Warning**: When you have a `*core.Room` pointer in your code, **DO NOT** de-reference it. Instead, there are many methods for `*Room` for retrieving any information about them you could possibly need. De-referencing them could cause data races (which will panic and stop the server) in the `Room` fields that get locked for synchronizing access.
 
-## Room Types
+## :blue_book: Room Types
 A [`RoomType`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType) defines a type of room that can be made on the server. `RoomType`s can only be created before starting the server. Here's an example of how to use the [`NewRoomType()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#NewRoomType) method to make a `RoomType`:
 
     package main
@@ -22,7 +22,7 @@ A [`RoomType`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#R
 
 This creates a new `RoomType` named "gameRoom" before starting the server. The second boolean parameter makes the room a server-only room when true, which means clients cannot create, destroy, or manipulate `Room`s of that `RoomType` in any way.
 
-## Room Broadcasts
+## :blue_book: Room Broadcasts
 `RoomType`s can have broadcasts set for when a `User` enters or leaves. A broadcast sends a message to all `Users` in the `Room` notifying them that another `User` has entered or left the room. You can set the broadcasts for a `RoomType` when creating one with the [`EnableBroadcastUserEnter()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType.EnableBroadcastUserEnter) and [`EnableBroadcastUserLeave()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType.EnableBroadcastUserLeave) methods:
 
     package main
@@ -48,7 +48,7 @@ This creates a new `RoomType` named "gameRoom" before starting the server. The s
 
 Now, when a `User` enters a `Room` of type "gameRoom", all other `User`s in the room will be sent a message notifying them of the entrance. Same goes for when a `User` leaves a `Room` of that type.
 
-## Room Callbacks
+## :blue_book: Room Callbacks
 `RoomType`s can have callbacks set for when you want to run your own code when a specific action is taken upon it. `RoomType`s have 4 callbacks: create, delete, `User` enter, and `User` leave. They can be set with the methods [`SetCreateCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType.SetCreateCallback), [`SetDeleteCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType.SetDeleteCallback), [`SetUserEnterCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType.SetUserEnterCallback), and [`SetUserLeaveCallback()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomType.SetUserLeaveCallback):
 
     package main
@@ -94,7 +94,7 @@ Now, when a `User` enters a `Room` of type "gameRoom", all other `User`s in the 
 
 The create and delete callback functions need to accept a `*core.Room`, which you can use to manipulate the newly created (or deleted) `Room`, or whatever else you may want to do with it. The enter and leave callbacks accept a `*core.Room` as well as a `*core.RoomUser`, which represents the entering/leaving `User`. You can use the [`*RoomUser.User()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#RoomUser.User) method to get the `*User` from a `*RoomUser`, as per the example above.
 
-## Creating & Deleting Rooms
+## :blue_book: Creating & Deleting Rooms
 The methods to create and delete `Room`s are [`core.NewRoom()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#NewRoom) and [`*Room.Delete()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.Delete):
 
     package main
@@ -134,7 +134,7 @@ The methods to create and delete `Room`s are [`core.NewRoom()`](https://godoc.or
 
 In the `main` thread I've created a `RoomType` and a `Room` of that type, caught any error that might have happened creating the `Room`, ran a goroutine, and started the server. The spawned goroutine waits 15 seconds, then deletes the new `Room` created from the `main` thread. This is just a simple program to showcase creating and deleting a `Room`.
 
-## Room Variables
+## :blue_book: Room Variables
 Room variables provide you with a means of storing and receiving data attached to a room. You can set a `Room` variable with `*Room.SetVariable()`, or multiple at once with `*Room.SetVariables()`. Likewise, you can get a `Room` variable with `*Room.GetVariable()`, or multiple with `*Room.GetVariables()`. Here's an example using all four methods:
 
     // Make a Room
@@ -162,7 +162,7 @@ Room variables provide you with a means of storing and receiving data attached t
     // Get multiple variables at a time
     t2, _ := room.GetVariables([]string{"team2Points", "team2Players"}) // Expected: map["team2Points": 0, "team2Players": []]
 
-## Messaging
+## :blue_book: Messaging
 
 ### Chat Messaging
 Chat messaging is taken care of by the client API. All `Room`s have chat built-in and does not require any additional configuration on the server side. Though, if you wish to send a fake chat message to a `Room` you can use the [`*Room.ChatMessage()`](https://godoc.org/github.com/hewiefreeman/GopherGameServer/core#Room.ChatMessage) method described in the documentation. Notice the method takes in an `interface{}`. This allows chat messages to use any data type compatible with JSON, so you can send almost any sort of information along with your chat messages.
