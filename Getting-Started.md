@@ -158,6 +158,7 @@ There are still a few more server callbacks that we will not go over here, but y
 ## :blue_book: Macro Commands
 Gopher Game Server accepts basic commands in the console, commonly referred to as "macro" commands. You can do all the basic things like pause, resume, and shut down the server, as well as other useful commands. After successfully booting the server, you will see an input in your console labeled `[Gopher] Command:`. This is where you can enter any of the macro commands. For this section I think it's easiest to list them all and explain how to use them:
 
+  - `version`: Displays the current running version of the server
   - `pause`: Pauses the server
   - `resume`: Resumes the server after being paused
   - `shutdown`: Shuts the server down and saves state if enabled
