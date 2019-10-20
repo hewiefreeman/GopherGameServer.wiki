@@ -3,7 +3,7 @@
 # Table of Contents
 
  - [Getting Started](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-getting-started)
- - [API Structuring]()
+ - [API Structuring](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-api-structuring)
  - [WebSocket Callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-websocket-callbacks)
    - Open Callback
    - Close Callback
