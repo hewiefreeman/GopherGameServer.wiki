@@ -3,6 +3,7 @@
 # Table of Contents
 
  - [Getting Started](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-getting-started)
+ - [API Structuring]()
  - [WebSocket Callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-websocket-callbacks)
    - Open Callback
    - Close Callback
@@ -46,6 +47,31 @@ this.socket.addEventListener("message", this.sR);
 
 With the code above, the `open` listener calls `sO()` when the socket successfully connects to the server, the `close` listener calls `sD()` when the socket disconnects, and the `message` listener calls `sR` when the client receives a message from the server. Test out your library's `open` listener and if it gets called, you've successfully connected to the server and completed the first step to making a client! Congrats!
 
-> **NOTE**: Some WebSocket client libraries will have an option between `binary` and `text` for the `message` type recieved from the server. Gopher Game Server uses JSON, which is a `text` type.
+> **NOTE**: Some WebSocket client libraries will have an option between `binary` and `text` for the `message` type received from the server. Gopher Game Server uses JSON, which is a `text` type.
+
+## 📘 API Structuring
+This section is for anyone who would like to create an official client API. The structure for your classes (or structs/prototypes/etc.) should be consistent and comparable to the JavaScript, or any other client API. That being said, let's take a look at the structure for the JavaScript API:
+
+ - **Class**: GopherServerClient
+   - **Methods**
+     - connect(ip, port, ssl)
+     - disconnect()
+     - addEventListener(type, callback);
+     - ...
+ - **Class**: GopherVoiceChat
+   - **Methods**
+     - openMic()
+     - closeMic()
+     - setVolume(volume)
+     - setBufferSize(size)
+     - ...
+
+There should be two separate classes within your API, one that takes care of everything for voice chat (`GopherVoiceChat`), and one that takes care of everything else (`GopherServerClient`). Of course, bonus points if you run the voice chat buffering and data stream conversions on separate threads!
+
+The classes should follow these rules, and everything else is up to you:
+ - Use camel case, and same method names used in this guide and in the JavaScript API
+ - Do not expose any class member variables (only private if possible)
+ - Do not accept invalid or unformulated input, and return or throw errors when applicable
+ - Do not use any commercial, unstable, or incomplete third-party libraries
 
 ## 📘 WebSocket Callbacks
