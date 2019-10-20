@@ -56,7 +56,7 @@ This section is for anyone who would like to create an official client API. The 
    - **Methods**
      - connect(ip, port, ssl)
      - disconnect()
-     - addEventListener(type, callback);
+     - addEventListener(type, callback)
      - ...
  - **Class**: GopherVoiceChat
    - **Methods**
