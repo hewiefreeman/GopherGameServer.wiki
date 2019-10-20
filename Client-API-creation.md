@@ -1,3 +1,6 @@
+  ⚠️ **WORK IN PROGRESS** ⚠️
+
+
 ## 📘 Getting started
 Creating a client from scratch for Gopher Game Server requires close attention to what the server and client expect from each other. This guide will describe in detail the process of making a client for any language of your choice. Though, for simplicity's sake, we will use JavaScript and references to the [JavaScript API](https://github.com/hewiefreeman/GopherClientJS) as a means of describing how to accomplish all client-side tasks.
 
