@@ -69,7 +69,7 @@ This section is for anyone who would like to create an official client API. The 
 There should be two separate classes within your API, one that takes care of everything for voice chat (`GopherVoiceChat`), and one that takes care of everything else (`GopherServerClient`). Of course, bonus points if you run the voice chat buffering and data stream conversions on separate threads!
 
 The classes should follow these rules, and everything else is up to you:
- - Use camel case, and same method names used in this guide and in the JavaScript API
+ - Use camel case, and same class/method names used in this guide and in the JavaScript API
  - Do not expose any class member variables (only private if possible)
  - Do not accept invalid or unformulated input, and return or throw errors when applicable
  - Do not use any commercial, unstable, or incomplete third-party libraries
