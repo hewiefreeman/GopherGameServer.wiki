@@ -2,8 +2,8 @@
 
 # Table of Contents
 
- - [Getting Started]()
- - [WebSocket Callbacks]()
+ - [Getting Started](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-getting-started)
+ - [WebSocket Callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Client-API-creation#-websocket-callbacks)
    - Open Callback
    - Close Callback
    - Message Callback
