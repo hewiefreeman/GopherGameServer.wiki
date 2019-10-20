@@ -13,7 +13,7 @@ Creating a client from scratch for Gopher Game Server requires close attention t
 
 First off, we need to be able to connect to a WebSocket as a client. Download and install any libraries for your language that you would need for WebSocket clients. Now we can run an instance of Gopher Gamer Server locally and try to connect with a function similar to:
 
-[gopher-client.js:177](https://github.com/hewiefreeman/GopherClientJS/blob/master/src/gopher-client.js#L177)
+([gopher-client.js:177](https://github.com/hewiefreeman/GopherClientJS/blob/master/src/gopher-client.js#L177))
 ``` javascript
 GopherServerClient.prototype.connect = function(ip, port, ssl){
 	// ...
