@@ -38,7 +38,7 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
 
 <hr>
 
-<h6>GopherDB and all of it's contents Copyright 2020 Dominique Debergue
+<h6>GopherGameServer and all of it's contents Copyright 2020 Dominique Debergue
 <h6>Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at:
 
   `http://www.apache.org/licenses/LICENSE-2.0`
