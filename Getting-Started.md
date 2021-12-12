@@ -23,11 +23,10 @@ package main
 
 import (
 	"github.com/hewiefreeman/GopherGameServer"
-	"fmt"
 )
 
 func main() {
-	gopher.Start(&settings)
+	gopher.Start(nil)
 }
 ```
 
