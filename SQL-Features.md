@@ -91,7 +91,7 @@ func NewAccountInfoColumn(name string, dataType int, maxSize int, precision int,
 
 `name` is the name of the new info column, `dataType` should be one of the [SQL data types](https://godoc.org/github.com/hewiefreeman/GopherGameServer/database#pkg-constants) defined in the documentation, `maxSize` is the maximum size of any data inserted to the column, `precision` is the decimal precision for numeric types, `notNull` prevents any new entries in that column from being null, `unique` makes sure no two of the same values are stored in that column, and `encrypt` will encrypt the column data before inserting.
 
-The first time booting after registering a new `AccountInfoColumn`, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table. With a custom `AccountInfoColumn` registered, we can continue on to customize the authentication features.
+The first time booting after registering a new `AccountInfoColumn`, Gopher will add a column of that name, data type, max size, etc to the `User` accounts table on the database. Of course, the server will not add a column to the database every boot when using `NewAccountInfoColumn()`. Instead, this now acts as a way for the server to remember the custom columns you've made. With a custom `AccountInfoColumn` registered, we can continue on to customize the authentication features.
 
 ## :blue_book: Customizing Authentication Features
 There are many ways to customize the authentication features, so I think it's most logical to list them in order of relevance:
